@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mistletoe Market — Spot the Difference</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='12' cy='20' r='8' fill='%23c62828'/%3E%3Ccircle cx='22' cy='24' r='6' fill='%23e53935'/%3E%3Cpath d='M14 12 Q22 2 30 6 Q24 14 14 12' fill='%232e7d4f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">
+      <div id="logo" aria-hidden="true"><span class="berry"></span><span class="berry b2"></span><span class="leaf"></span></div>
+      <div>
+        <h1>Mistletoe Market</h1>
+        <p id="tagline">Spot the difference in the Christmas village</p>
+      </div>
+    </div>
+    <div id="levelTitle">
+      <span id="levelKicker">LEVEL 1 OF 6</span>
+      <strong id="levelName">Christmas Market</strong>
+    </div>
+    <div id="remainingPill" aria-live="polite">
+      <span id="remainingNum">6</span>
+      <span id="remainingLabel">differences<br>still to find</span>
+    </div>
+  </header>
+
+  <section id="hud" aria-label="Game status">
+    <div class="hudBox"><span class="hudLabel">SCORE</span><strong id="scoreVal">0</strong></div>
+    <div class="hudBox"><span class="hudLabel">STREAK</span><strong id="streakVal">×0</strong></div>
+    <div class="hudBox wide">
+      <span class="hudLabel">TIME LEFT <strong id="timeVal">1:40</strong></span>
+      <div id="timeTrack"><div id="timeBar"></div></div>
+    </div>
+    <div class="hudBox"><span class="hudLabel">FOUND</span><strong id="foundVal">0 / 6</strong></div>
+    <div class="hudBox"><span class="hudLabel">HINTS</span><strong id="hintVal">● ● ●</strong></div>
+    <div id="hudButtons">
+      <button id="hintBtn" type="button">Hint <kbd>H</kbd></button>
+      <button id="pauseBtn" type="button">Pause <kbd>P</kbd></button>
+      <button id="restartBtn" type="button">Restart <kbd>R</kbd></button>
+      <button id="soundBtn" type="button" aria-pressed="true">Sound on</button>
+    </div>
+  </section>
+
+  <main id="boards">
+    <figure class="boardWrap">
+      <figcaption><span class="sideTag">ORIGINAL</span><span class="sideHint">click a difference</span></figcaption>
+      <canvas id="boardA" width="600" height="440" aria-label="Original picture"></canvas>
+    </figure>
+    <div id="vsBadge" aria-hidden="true">≠</div>
+    <figure class="boardWrap">
+      <figcaption><span class="sideTag alt">CHANGED</span><span class="sideHint">or click here — both mark</span></figcaption>
+      <canvas id="boardB" width="600" height="440" aria-label="Changed picture"></canvas>
+    </figure>
+
+    <div id="overlay" hidden>
+      <div id="overlayCard">
+        <p id="overlayKicker">LEVEL COMPLETE</p>
+        <h2 id="overlayTitle">Well spotted!</h2>
+        <div id="overlayStars" aria-label="Star rating"></div>
+        <p id="overlayText"></p>
+        <div id="overlayStats"></div>
+        <div id="overlayButtons">
+          <button id="overlayPrimary" type="button">Next level →</button>
+          <button id="overlaySecondary" type="button">Replay level</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="bottombar">
+    <nav id="levelNav" aria-label="Choose a level"></nav>
+    <p id="howto">
+      <strong>How to play:</strong> the two pictures differ in a few big, colourful ways.
+      Click either picture where they differ — both sides get ringed.
+      Wrong clicks cost <b>−50 pts and −5 s</b>. Chain finds for streak bonuses.
+      <span class="keys"><kbd>←↑↓→</kbd> aim &nbsp;<kbd>Enter</kbd>/<kbd>Space</kbd> confirm &nbsp;<kbd>H</kbd> hint &nbsp;<kbd>P</kbd> pause &nbsp;<kbd>R</kbd> restart</span>
+    </p>
+    <p id="message" aria-live="polite">Find all 6 differences before the clock runs out!</p>
+  </footer>
+</div>
+<script src="scenes.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

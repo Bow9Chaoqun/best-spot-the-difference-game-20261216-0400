@@ -1,0 +1,153 @@
+/* Mistletoe Market — layout. Deep pine + cranberry + warm gold on cream. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: "Segoe UI", "Trebuchet MS", Verdana, system-ui, sans-serif;
+  background:
+    radial-gradient(1100px 500px at 15% -10%, #2c5f4a 0%, transparent 60%),
+    radial-gradient(900px 480px at 90% -10%, #6d2436 0%, transparent 55%),
+    linear-gradient(180deg, #10251e 0%, #0b1a15 100%);
+  color: #fdf6e3;
+  overflow-x: hidden;
+}
+#app { max-width: 1280px; margin: 0 auto; padding: 10px 18px 8px; }
+
+/* ---------- header ---------- */
+#topbar { display: flex; align-items: center; gap: 18px; }
+#brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+#logo { position: relative; width: 46px; height: 46px; flex: none; }
+#logo .berry {
+  position: absolute; left: 6px; top: 16px; width: 20px; height: 20px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ff8a7a, #c62828 70%);
+  box-shadow: 0 2px 6px rgba(0,0,0,.45);
+}
+#logo .berry.b2 { left: 22px; top: 24px; width: 17px; height: 17px; }
+#logo .leaf {
+  position: absolute; left: 14px; top: 2px; width: 30px; height: 15px;
+  background: linear-gradient(90deg, #2e7d4f, #57b877);
+  border-radius: 0 90% 0 90%; transform: rotate(-18deg);
+}
+h1 { font-size: 30px; letter-spacing: .4px; line-height: 1.02; color: #fff8e1; text-shadow: 0 2px 0 rgba(0,0,0,.35); white-space: nowrap; }
+#tagline { font-size: 13px; color: #b9d8c4; margin-top: 2px; white-space: nowrap; }
+#levelTitle { margin-left: auto; text-align: right; }
+#levelKicker { display: block; font-size: 11px; font-weight: 700; letter-spacing: 2.2px; color: #f2c14e; }
+#levelName { font-size: 24px; color: #ffffff; white-space: nowrap; }
+#remainingPill {
+  flex: none; display: flex; align-items: center; gap: 10px;
+  background: linear-gradient(180deg, #d8434f, #a51f2d);
+  border: 2px solid #ffd9a0; border-radius: 16px; padding: 6px 16px 6px 12px;
+  box-shadow: 0 4px 14px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.35);
+}
+#remainingNum { font-size: 42px; font-weight: 800; line-height: 1; color: #fff; min-width: 34px; text-align: center; }
+#remainingLabel { font-size: 12px; font-weight: 700; line-height: 1.15; text-transform: uppercase; letter-spacing: .6px; color: #ffe9c9; }
+
+/* ---------- HUD ---------- */
+#hud {
+  display: flex; align-items: stretch; gap: 10px; margin: 10px 0;
+  background: rgba(253, 246, 227, .08); border: 1px solid rgba(253, 246, 227, .18);
+  border-radius: 14px; padding: 8px 12px;
+}
+.hudBox { display: flex; flex-direction: column; justify-content: center; min-width: 86px; }
+.hudBox.wide { flex: 1; min-width: 170px; }
+.hudLabel { font-size: 10.5px; font-weight: 700; letter-spacing: 1.8px; color: #9fc7ae; }
+.hudLabel strong { color: #fff; letter-spacing: 0; font-size: 13px; }
+.hudBox > strong { font-size: 24px; line-height: 1.1; color: #fff8e1; }
+#hintVal { color: #f2c14e; font-size: 17px; letter-spacing: 3px; padding-top: 3px; }
+#timeTrack { height: 12px; margin-top: 5px; background: rgba(0,0,0,.45); border-radius: 7px; overflow: hidden; border: 1px solid rgba(255,255,255,.15); }
+#timeBar { height: 100%; width: 100%; border-radius: 7px; background: linear-gradient(90deg, #57b877, #a8d86e); transition: width .25s linear; }
+#timeBar.low { background: linear-gradient(90deg, #d8434f, #f2762e); }
+#hudButtons { display: flex; gap: 8px; align-items: center; margin-left: auto; }
+button {
+  font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+  color: #17301f; background: linear-gradient(180deg, #ffe9b8, #f2c14e);
+  border: 1px solid #b98a1e; border-radius: 10px; padding: 8px 13px;
+  box-shadow: 0 2px 0 #8a6410, 0 4px 10px rgba(0,0,0,.35);
+}
+button:hover { filter: brightness(1.06); }
+button:active { transform: translateY(1px); box-shadow: 0 1px 0 #8a6410; }
+button:disabled { opacity: .45; cursor: default; transform: none; }
+kbd {
+  font-family: inherit; font-size: 11px; font-weight: 800; padding: 1px 5px;
+  background: rgba(0,0,0,.22); border: 1px solid rgba(0,0,0,.35); border-bottom-width: 2px; border-radius: 5px;
+}
+#howto kbd { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.3); color: #fff; }
+
+/* ---------- boards ---------- */
+#boards { position: relative; display: flex; gap: 14px; align-items: flex-start; }
+.boardWrap { flex: 1; min-width: 0; }
+.boardWrap figcaption { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.sideTag {
+  font-size: 12px; font-weight: 800; letter-spacing: 2px; color: #0e2a1c;
+  background: #a8d86e; border-radius: 999px; padding: 3px 12px;
+}
+.sideTag.alt { background: #f2c14e; }
+.sideHint { font-size: 12.5px; color: #b9d8c4; font-style: italic; }
+canvas {
+  display: block; width: 100%; height: auto; aspect-ratio: 600 / 440;
+  border-radius: 14px; border: 3px solid #f7e7bd;
+  box-shadow: 0 10px 28px rgba(0,0,0,.55);
+  cursor: crosshair; background: #1b3350; touch-action: manipulation;
+}
+canvas.shake { animation: shake .32s ease-in-out; }
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  55% { transform: translateX(5px); }
+  80% { transform: translateX(-3px); }
+}
+#vsBadge {
+  flex: none; align-self: center; width: 44px; height: 44px; margin-top: 26px;
+  display: grid; place-items: center; font-size: 26px; font-weight: 800; color: #fff;
+  background: radial-gradient(circle at 35% 30%, #e35d6a, #a51f2d 75%);
+  border: 2px solid #ffd9a0; border-radius: 50%; box-shadow: 0 4px 12px rgba(0,0,0,.5);
+  z-index: 2;
+}
+
+/* ---------- overlay ---------- */
+#overlay {
+  position: absolute; inset: 0; display: grid; place-items: center; z-index: 5;
+  background: rgba(8, 22, 16, .55); border-radius: 14px;
+}
+#overlay[hidden] { display: none; }
+#overlayCard {
+  width: min(520px, 92%); text-align: center; padding: 26px 34px 24px;
+  background: linear-gradient(180deg, #fffaf0, #fdeed3); color: #2b2118;
+  border: 3px solid #c62828; border-radius: 20px; box-shadow: 0 18px 50px rgba(0,0,0,.6);
+}
+#overlayKicker { font-size: 12px; font-weight: 800; letter-spacing: 3px; color: #a51f2d; }
+#overlayTitle { font-size: 34px; margin: 4px 0 2px; color: #17301f; }
+#overlayStars { font-size: 40px; letter-spacing: 8px; color: #f2a81e; line-height: 1.15; text-shadow: 0 2px 0 rgba(0,0,0,.12); }
+#overlayStars .dim { color: #d8c9a8; }
+#overlayText { font-size: 15.5px; color: #5a4632; margin: 4px 0 12px; }
+#overlayStats { display: flex; justify-content: center; gap: 26px; margin-bottom: 18px; }
+#overlayStats div span { display: block; font-size: 10.5px; font-weight: 800; letter-spacing: 1.6px; color: #97835f; }
+#overlayStats div strong { font-size: 25px; color: #17301f; }
+#overlayButtons { display: flex; justify-content: center; gap: 12px; }
+#overlayPrimary { font-size: 17px; padding: 11px 24px; background: linear-gradient(180deg, #57b877, #2e7d4f); color: #fff; border-color: #1e5c38; box-shadow: 0 3px 0 #17452b, 0 6px 14px rgba(0,0,0,.3); }
+#overlaySecondary { font-size: 15px; padding: 11px 18px; }
+
+/* ---------- footer ---------- */
+#bottombar { display: flex; align-items: flex-start; gap: 18px; margin-top: 10px; }
+#levelNav { display: flex; gap: 7px; flex: none; padding-top: 2px; }
+#levelNav button {
+  width: 40px; height: 40px; padding: 0; border-radius: 12px; font-size: 16px;
+  background: rgba(253,246,227,.12); color: #fdf6e3; border: 1px solid rgba(253,246,227,.35);
+  box-shadow: none; position: relative;
+}
+#levelNav button.current { background: linear-gradient(180deg, #e35d6a, #a51f2d); border-color: #ffd9a0; color: #fff; }
+#levelNav button.done::after {
+  content: "★"; position: absolute; right: -3px; top: -9px; font-size: 14px; color: #f2c14e;
+  text-shadow: 0 1px 2px rgba(0,0,0,.6);
+}
+#howto { flex: 1; font-size: 13.5px; line-height: 1.45; color: #d7e8da; }
+#howto .keys { display: block; margin-top: 3px; color: #b9d8c4; }
+#message {
+  flex: none; max-width: 300px; font-size: 14.5px; font-weight: 700; color: #ffe9b8;
+  background: rgba(242, 193, 78, .13); border: 1px solid rgba(242, 193, 78, .45);
+  border-radius: 12px; padding: 9px 14px; line-height: 1.35;
+}
+@media (max-width: 900px) {
+  h1 { font-size: 22px; } #levelName { font-size: 18px; }
+  #boards { flex-direction: column; } #vsBadge { margin: 0 auto; }
+  #bottombar { flex-wrap: wrap; }
+}
